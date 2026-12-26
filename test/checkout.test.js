@@ -142,6 +142,49 @@ test("creates PIX from server prices and uses the client attempt reference idemp
   }
 });
 
+test("surfaces Mercado Pago error codes without echoing buyer details", async () => {
+  const previousFetch = globalThis.fetch;
+  globalThis.fetch = async () =>
+    new Response(
+      JSON.stringify({
+        error: "bad_request",
+        cause: [
+          {
+            code: 2000,
+            description:
+              "Invalid payer maria@example.com with document 52998224725",
+          },
+        ],
+      }),
+      { status: 400, headers: { "Content-Type": "application/json" } },
+    );
+
+  try {
+    await withEnvironment(
+      { MERCADOPAGO_ACCESS_TOKEN: "test-token" },
+      async () => {
+        await assert.rejects(
+          createPixPayment({
+            reference: "11111111-1111-4111-8111-111111111111",
+            fullName: "Maria Silva",
+            email: "maria@example.com",
+            document: "52998224725",
+            bumpIds: [],
+          }),
+          (error) => {
+            assert.match(error.message, /2000/);
+            assert.doesNotMatch(error.message, /maria@example\.com/);
+            assert.doesNotMatch(error.message, /52998224725/);
+            return error instanceof ServiceError && error.statusCode === 502;
+          },
+        );
+      },
+    );
+  } finally {
+    globalThis.fetch = previousFetch;
+  }
+});
+
 test("does not call Mercado Pago when a selected product has no delivery link", async () => {
   const previousFetch = globalThis.fetch;
   let called = false;
