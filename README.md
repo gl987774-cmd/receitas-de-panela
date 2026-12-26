@@ -6,11 +6,9 @@ Página de vendas e checkout PIX independente do GGCheckout. A Vercel publica a 
 
 - Node.js 22.9 ou superior.
 - Um access token do Mercado Pago, configurado somente no servidor.
-- Um link HTTPS de entrega para o produto principal e para cada adicional que será vendido.
+- Um access token do Mercado Pago nas variáveis de ambiente da Vercel.
 
-Configure `MERCADOPAGO_ACCESS_TOKEN` e `DELIVERY_URL_*` nas variáveis de ambiente da Vercel. Use links HTTPS de acesso aos materiais. Adicionais sem link configurado não aparecem no checkout; o produto principal precisa de um link para aceitar pagamentos. Se usar a mesma pasta do Drive para vários produtos, cada comprador poderá acessar todos os arquivos dessa pasta.
-
-O `.env` local é ignorado pelo GitHub. Ao publicar na Vercel, configure também todas as variáveis `DELIVERY_URL_*` no painel para que os adicionais apareçam e sejam entregues.
+Os links de entrega compartilhados pelo vendedor estão definidos como padrão em `lib/catalog.js`. Eles não precisam ser copiados para as variáveis da Vercel. Se um link mudar, substitua o padrão no arquivo ou defina a variável `DELIVERY_URL_*` correspondente. Os links são compartilháveis; qualquer pessoa que obtenha um link do Drive pode abrir o material.
 
 Para testar localmente, copie `.env.example` para `.env`, preencha as variáveis e execute:
 
@@ -27,6 +25,6 @@ O checkout consulta o próprio Mercado Pago para verificar o status; não confia
 
 ## Publicação
 
-Importe o repositório do GitHub na Vercel e configure as variáveis no painel do projeto. Não publique `.env` nem envie access tokens por chat. A página de vendas e o checkout são servidos no mesmo domínio, e os botões usam o caminho `/checkout`.
+Importe o repositório do GitHub na Vercel e configure somente `MERCADOPAGO_ACCESS_TOKEN` nas variáveis do projeto. Não publique `.env` nem envie access tokens por chat. A página de vendas e o checkout são servidos no mesmo domínio, e os botões usam o caminho `/checkout`.
 
 Antes de vender, teste com credenciais de teste do Mercado Pago e links de entrega de teste. `npm test` executa as validações locais sem acessar o Mercado Pago.

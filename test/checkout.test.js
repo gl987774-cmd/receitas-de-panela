@@ -74,15 +74,11 @@ test("rejects invalid customer documents before requesting a payment", () => {
   );
 });
 
-test("hides an additional without delivery and disables an unconfigured checkout", async () => {
+test("shows all products with default delivery links and disables checkout without a token", async () => {
   await withEnvironment(
     {
       MERCADOPAGO_ACCESS_TOKEN: "",
-      DELIVERY_URL_MAIN: "https://example.com/main",
       DELIVERY_URL_AIRFRYER: "",
-      DELIVERY_URL_TEMPEROS: "https://example.com/temperos",
-      DELIVERY_URL_CONGELAMENTO: "https://example.com/congelamento",
-      DELIVERY_URL_PORCOES: "https://example.com/porcoes",
     },
     async () => {
       const catalog = getPublicCatalog();
@@ -90,7 +86,7 @@ test("hides an additional without delivery and disables an unconfigured checkout
       assert.equal(catalog.checkoutReady, false);
       assert.deepEqual(
         catalog.products.map((item) => item.id),
-        ["main", "temperos-50", "congelamento", "porcoes"],
+        ["main", "airfryer-90", "temperos-50", "congelamento", "porcoes"],
       );
     },
   );
@@ -158,8 +154,7 @@ test("does not call Mercado Pago when a selected product has no delivery link", 
     await withEnvironment(
       {
         MERCADOPAGO_ACCESS_TOKEN: "test-token",
-        DELIVERY_URL_MAIN: "https://example.com/main",
-        DELIVERY_URL_AIRFRYER: "",
+        DELIVERY_URL_AIRFRYER: "http://invalid.example/main",
       },
       async () => {
         await assert.rejects(
