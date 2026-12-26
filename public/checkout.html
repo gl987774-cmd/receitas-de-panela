@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Garanta suas receitas para panela de pressão elétrica com pagamento PIX."
+    />
+    <title>Seu acesso às receitas | Receita de Panela</title>
+    <link rel="stylesheet" href="/checkout.css" />
+    <script type="module" src="/checkout.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Receita de Panela - início">
+        <span class="brand-mark" aria-hidden="true">RP</span>
+        <span>Receita de Panela</span>
+      </a>
+      <span class="secure-label">
+        <span aria-hidden="true">●</span>
+        Pagamento protegido
+      </span>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <p class="eyebrow">ACESSO DIGITAL</p>
+        <h1>Mais praticidade para cozinhar começa aqui.</h1>
+        <p class="intro-copy">
+          Confira seu pedido, escolha os materiais extras e pague com PIX.
+        </p>
+      </section>
+
+      <div class="checkout-layout">
+        <section class="purchase-column" aria-labelledby="offer-title">
+          <article id="main-product" class="main-product-card">
+            <div class="main-product-image-wrap">
+              <img id="main-product-image" alt="" />
+            </div>
+            <div class="main-product-copy">
+              <p class="eyebrow">SEU PRODUTO</p>
+              <h2 id="offer-title"></h2>
+              <p id="main-product-description" class="muted"></p>
+              <strong id="main-product-price" class="main-price"></strong>
+            </div>
+          </article>
+
+          <section class="extras-section" aria-labelledby="extras-title">
+            <div class="section-heading">
+              <p class="eyebrow">COMPLEMENTE SEU ACESSO</p>
+              <h2 id="extras-title">Materiais extras</h2>
+              <p class="muted">Adicione somente o que fizer sentido para você.</p>
+            </div>
+            <div id="order-bumps" class="extras-list"></div>
+          </section>
+        </section>
+
+        <aside class="order-column" aria-labelledby="summary-title">
+          <section class="summary-card">
+            <div class="summary-heading">
+              <div>
+                <p class="eyebrow">REVISE SEU PEDIDO</p>
+                <h2 id="summary-title">Resumo</h2>
+              </div>
+              <span class="step-indicator">Pedido</span>
+            </div>
+            <div id="order-summary" class="summary-items"></div>
+            <div class="total-row">
+              <span>Total</span>
+              <strong id="order-total"></strong>
+            </div>
+
+            <form id="customer-form" novalidate>
+              <label>
+                Nome completo
+                <input
+                  name="fullName"
+                  autocomplete="name"
+                  maxlength="120"
+                  required
+                  placeholder="Seu nome e sobrenome"
+                />
+              </label>
+              <label>
+                E-mail
+                <input
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="254"
+                  required
+                  placeholder="voce@email.com"
+                />
+              </label>
+              <label>
+                CPF ou CNPJ
+                <input
+                  name="document"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  maxlength="18"
+                  required
+                  placeholder="Somente para identificar o pagamento"
+                />
+              </label>
+              <p class="privacy-note">
+                Seus dados são enviados ao Mercado Pago para gerar o PIX. O
+                checkout não armazena seu CPF/CNPJ.
+              </p>
+              <button id="submit-order" class="primary-button" type="submit">
+                Gerar PIX
+              </button>
+              <p id="form-message" class="form-message" role="alert" hidden></p>
+            </form>
+          </section>
+          <p class="trust-note">
+            Após a confirmação do pagamento, os links dos materiais comprados
+            aparecem nesta página.
+          </p>
+        </aside>
+      </div>
+
+      <section id="payment-panel" class="payment-panel" aria-live="polite" hidden>
+        <div class="payment-panel-header">
+          <div>
+            <p class="eyebrow">PAGAMENTO PIX</p>
+            <h2>Abra o app do seu banco e pague</h2>
+          </div>
+          <span id="payment-status" class="payment-status">Aguardando pagamento</span>
+        </div>
+        <div class="pix-content">
+          <div id="qr-wrap" class="qr-wrap" hidden>
+            <img id="pix-qr" alt="QR Code PIX para pagamento" />
+          </div>
+          <div class="pix-instructions">
+            <p id="payment-message">
+              Escaneie o QR Code ou copie o código PIX abaixo.
+            </p>
+            <textarea id="pix-code" readonly aria-label="Código PIX copia e cola"></textarea>
+            <div class="pix-actions">
+              <button id="copy-pix" class="secondary-button" type="button">
+                Copiar código PIX
+              </button>
+              <a id="ticket-link" class="text-link" target="_blank" rel="noopener noreferrer" hidden>
+                Abrir pagamento no Mercado Pago
+              </a>
+            </div>
+            <p id="copy-message" class="form-message" role="status" hidden></p>
+          </div>
+        </div>
+        <div id="delivery-list" class="delivery-list" hidden></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Receita de Panela · Pagamento processado pelo Mercado Pago</p>
+    </footer>
+  </body>
+</html>
